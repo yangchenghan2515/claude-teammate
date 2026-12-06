@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime artifacts
+.runtime/
+
+# Local Claude config (personal)
+settings.local.json
+settings.local.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime comm/state (每次协作都在 churn，不属于 skill 包，重装无需保护)
+messages.jsonl
+next-actor.json
+*.lock
+workspace/

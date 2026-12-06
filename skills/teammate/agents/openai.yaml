@@ -1,0 +1,10 @@
+# OpenAPI metadata for teammate skill
+openapi: "3.0.0"
+info:
+  title: Teammate — Peer Collaboration
+  version: "1.0.0"
+  description: |
+    Peer-to-peer collaboration between Claude Code and Codex CLI,
+    coordinated through a shared task board.
+servers:
+  - url: claude://skills/teammate

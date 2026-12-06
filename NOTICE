@@ -1,0 +1,26 @@
+claude-teammate
+Copyright 2026 yangchenghan2515
+https://github.com/yangchenghan2515/claude-teammate
+
+This project is derived from "claude-codex-teamwork" by UIengF
+(originally https://github.com/UIengF/claude-codex-teamwork, now offline; a copy
+without a license file remains at https://github.com/Charlesaitime/claude-codex-teamwork).
+The original upstream license could not be determined.
+
+- Files whose header says "Copyright 2026 yangchenghan2515" were written for
+  this project and are licensed under the Apache License, Version 2.0 (see LICENSE).
+- Files whose header says "Derived from claude-codex-teamwork" contain upstream
+  code plus modifications. The modifications are licensed under Apache-2.0.
+  The upstream portions remain subject to the rights of the original author.
+  These files carry no SPDX line, because the license of the whole file is unknown.
+- Files whose header says "From claude-codex-teamwork" are upstream code as received
+  in a June 2026 snapshot of the upstream project. They may include minor local
+  changes made before that snapshot. All rights in the upstream code remain with
+  the original author.
+- Documentation and prompt templates (SKILL.md, ARCHITECTURE.md, prompts/,
+  templates/, codex-skills/) also build on the upstream project.
+
+If you are the original author and have licensing concerns, please open an issue.
+
+This project calls the Codex CLI and the Antigravity CLI (agy), which are not
+included here. Not affiliated with Anthropic, OpenAI or Google.
