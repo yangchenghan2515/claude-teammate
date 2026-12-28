@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-# From claude-codex-teamwork by UIengF (original license unknown; see NOTICE).
+# From claude-codex-teamwork by UIengF, licensed under Apache-2.0
+# with the original author's permission (see NOTICE).
+# SPDX-License-Identifier: Apache-2.0
 """Startup diagnostics for the teammate skill installation.
 
 The checks are intentionally local and cheap: required files, writable runtime

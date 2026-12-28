@@ -92,12 +92,12 @@ codex-skills/           the Codex-side skill (install to ~/.codex/skills/)
 
 ## Provenance and license
 
-This project is derived from `claude-codex-teamwork` by UIengF. That repository is now offline. A copy without a license file remains at [Charlesaitime/claude-codex-teamwork](https://github.com/Charlesaitime/claude-codex-teamwork). The upstream license could not be determined.
+This project is derived from `claude-codex-teamwork` by UIengF. That repository is now offline. The original author has agreed to license the upstream code included here under Apache-2.0.
 
-- New files and all modifications by `yangchenghan2515` are licensed under the [Apache License 2.0](LICENSE). The `LICENSE` file covers only these parts, not the upstream code.
-- Upstream code keeps its original author's rights. Each source file's header says which case applies. See [NOTICE](NOTICE).
+- The whole repository is licensed under the [Apache License 2.0](LICENSE).
+- Each source file's header says whether it is new, modified or upstream code. See [NOTICE](NOTICE).
 - If you redistribute this work, keep `NOTICE` and the file headers.
 
-If you are the original author and have licensing concerns, please open an issue.
+If you have questions about licensing, please open an issue.
 
 Not affiliated with Anthropic, OpenAI or Google.

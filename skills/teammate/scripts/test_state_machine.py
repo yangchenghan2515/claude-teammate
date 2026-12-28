@@ -1,4 +1,6 @@
-# From claude-codex-teamwork by UIengF (original license unknown; see NOTICE).
+# From claude-codex-teamwork by UIengF, licensed under Apache-2.0
+# with the original author's permission (see NOTICE).
+# SPDX-License-Identifier: Apache-2.0
 import unittest
 
 from state_machine import State, can_write, get_allowed_actions, state_from_string, validate_transition

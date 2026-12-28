@@ -1,4 +1,6 @@
-# From claude-codex-teamwork by UIengF (original license unknown; see NOTICE).
+# From claude-codex-teamwork by UIengF, licensed under Apache-2.0
+# with the original author's permission (see NOTICE).
+# SPDX-License-Identifier: Apache-2.0
 """Structured Markdown task board reader/writer for teammate coordination."""
 
 from __future__ import annotations

@@ -89,12 +89,12 @@ codex-skills/           Codex 侧的 skill（装到 ~/.codex/skills/）
 
 ## 出处与许可证
 
-本项目派生自 UIengF 的 `claude-codex-teamwork`。原仓库已下线；[Charlesaitime/claude-codex-teamwork](https://github.com/Charlesaitime/claude-codex-teamwork) 还留着一份副本，没有许可证文件。上游许可证无法确定。
+本项目派生自 UIengF 的 `claude-codex-teamwork`。原仓库已下线。原作者已同意将本仓库所含的上游代码以 Apache-2.0 授权。
 
-- `yangchenghan2515` 新写的文件和全部修改，按 [Apache License 2.0](LICENSE) 授权。`LICENSE` 只覆盖这些部分，不覆盖上游代码。
-- 上游代码的权利仍归原作者。每个源文件的文件头写明属于哪种情况，详见 [NOTICE](NOTICE)。
+- 整个仓库按 [Apache License 2.0](LICENSE) 授权。
+- 每个源文件的文件头写明它是新写的、修改过的还是上游代码，详见 [NOTICE](NOTICE)。
 - 再分发时，请保留 `NOTICE` 和各文件头。
 
-如果你是原作者，对许可有疑问，请开 issue。
+如果对许可有疑问，请开 issue。
 
 与 Anthropic、OpenAI、Google 均无关联。

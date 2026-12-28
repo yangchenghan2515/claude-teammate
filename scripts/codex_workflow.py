@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-# Derived from claude-codex-teamwork by UIengF (original license unknown; see NOTICE).
-# Modifications Copyright 2026 yangchenghan2515, licensed under Apache-2.0.
+# Derived from claude-codex-teamwork by UIengF, licensed under Apache-2.0
+# with the original author's permission (see NOTICE).
+# Modifications Copyright 2026 yangchenghan2515.
+# SPDX-License-Identifier: Apache-2.0
 """
 codex_workflow.py — One-command Claude->Codex workflow with visible collaboration.
 
