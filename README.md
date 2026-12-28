@@ -61,7 +61,7 @@ In Claude Code, type `/teammate` or ask in plain words, for example:
 
 Claude runs a preflight check, dispatches the task, verifies the result against the sources, and reports three parts: what was asked, what Codex or Gemini said, and Claude's own assessment.
 
-Before anything goes to Gemini, `ask_gemini.py --dry-run` lists the files that would be sent. Likely secret files, symlinks and agent config folders are never sent, and a gitleaks hit stops the run.
+Before anything goes to Gemini, `ask_gemini.py --dry-run` lists the files that would be sent. Likely secret files, symlinks and agent config folders are never sent, and a gitleaks hit stops the run. Gemini can read only that copy, not other files on your computer; web search still works.
 
 ## Tests
 

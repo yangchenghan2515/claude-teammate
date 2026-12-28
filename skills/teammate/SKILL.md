@@ -113,7 +113,7 @@ python3 ~/.claude/skills/teammate/scripts/preflight.py --workspace <派发时 cd
 
 ### [ ] Step 2G: 调用 Gemini（只读，订阅登录）
 
-`ask_gemini.py` 把工作区的过滤副本放进临时目录，运行一轮 `agy -p --sandbox`，打印结果后删除副本。
+`ask_gemini.py` 把工作区的过滤副本放进临时目录，运行一轮 `agy -p --sandbox`，打印结果后删除副本。Gemini 只读得到副本目录，不能跑命令；联网搜索和读网页照常。stderr 有 `denied=['read_file']` 是它想读副本以外的文件：需要那份文件就用 `-f` 点名重发，不需要就在简报里写明只读列出的文件。
 
 1. **认证**：默认 `--auth subscription`，用 agy 缓存的 Google 账号登录，走订阅额度，不要 `GEMINI_API_KEY`。未登录时退出码 3，并提示先在终端交互运行一次 `agy`；agy 会打印一个 Google 登录链接，请用户自己在终端登录，Claude 不替用户打开链接。`agy usage` 查剩余额度（按 5 小时和每周计），`agy models` 列出可用模型。用户要用 API key 时加 `--auth api-key`。
 2. **简报**：在临时目录写 `brief.md`：需求原话、改了哪些文件、审查清单（原文贴入）。只读审查不写实现者的结论和自评；第二意见写清问题、约束和已知事实，不写 Claude 自己的方案。

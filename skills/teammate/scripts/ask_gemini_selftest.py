@@ -118,4 +118,23 @@ import os, sys
 r = subprocess.run([sys.executable, str(Path(g.__file__)), "--task-file", __file__, "--dry-run"],
                    env={**os.environ, "GEMINI_AUTH": "apikey"}, capture_output=True, text=True)
 assert r.returncode == 2 and "GEMINI_AUTH" in r.stderr, (r.returncode, r.stderr)
+# 真跑一遍命令行,agy 换成桩:只准读副本目录的设置要真的传给它,两种登录方式都要
+for auth in ("subscription", "api-key"):
+    with tempfile.TemporaryDirectory(dir="/tmp") as t:
+        ws, stub, got = Path(t, "ws"), Path(t, "agy"), Path(t, "argv.json")
+        ws.mkdir()
+        (ws / "a.py").write_text("x = 1\n")
+        Path(t, "brief.md").write_text("look")
+        stub.write_text(f"#!{sys.executable}\nimport json, sys\njson.dump(sys.argv, open({str(got)!r}, 'w'))\n"
+                        "print(json.dumps({'status': 'SUCCESS', 'response': 'hi', 'conversation_id': 'c'}))\n")
+        stub.chmod(0o755)
+        r = subprocess.run([sys.executable, str(Path(g.__file__)), "--task-file", str(Path(t, "brief.md")), "--workspace", str(ws),
+                            "--only", "-f", "a.py", "--auth", auth],
+                           env={**os.environ, "AGY_BIN": str(stub), "GEMINI_API_KEY": "k", "TMPDIR": "/tmp"}, capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        argv = json.loads(got.read_text())
+        s = json.loads(argv[argv.index("--settings") + 1])
+        assert s["agentMode"] == "" and s["allowNonWorkspaceAccess"] is False and "--no-server" in argv
+        assert {"command(*)", "write_file(*)", "read_file(/Users)", "read_file(/home)"} <= set(s["permissions"]["deny"])
+        assert ("modelProvider" in s) == (auth == "api-key")
 print("selftest OK")

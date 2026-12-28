@@ -58,7 +58,7 @@ python3 ~/.claude/skills/teammate/scripts/startup_diagnostics.py
 
 Claude 先跑 preflight 检查，再派发任务，然后对照原文核实结果。汇报分三部分：问了什么、Codex 或 Gemini 的回答、Claude 自己的判断。
 
-发给 Gemini 之前，`ask_gemini.py --dry-run` 会列出将要发送的文件。疑似密钥文件、软链接和 agent 配置目录一律不发。gitleaks 命中时，脚本停止运行。
+发给 Gemini 之前，`ask_gemini.py --dry-run` 会列出将要发送的文件。疑似密钥文件、软链接和 agent 配置目录一律不发。gitleaks 命中时，脚本停止运行。Gemini 只读得到这份副本，读不到你电脑上的其他文件；联网搜索照常。
 
 ## 测试
 

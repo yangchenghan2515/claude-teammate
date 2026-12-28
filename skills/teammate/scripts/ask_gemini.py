@@ -32,6 +32,11 @@ AGENT_DIRS = {".agents", ".agent", ".gemini", ".claude"}  # agent 配置不进�
 SENSITIVE_DIRS = {".git", ".ssh", ".aws", ".docker", ".gnupg", ".kube", ".azure"}  # 整个目录不发
 SCANNER_FILES = {".gitleaks.toml", ".gitleaksignore"}  # 被审仓库不能改写发送前的扫描规则
 RESERVED = ("_BRIEF.md", "_DIFF.patch")
+# 只准读副本目录。agy -p 不写模式就是 auto,目录外和家目录的文件都读得到,不报错(agy 1.6.4 实测)。
+# agentMode "" 要人批准,没有人批准就等于拒绝,agy 整份不出回答;deny 压过用户自己设置里的 allow。联网搜索不归权限管,读网页照旧放行。
+SETTINGS = {"agentMode": "", "toolPermission": "request-review", "allowNonWorkspaceAccess": False,
+            "permissions": {"allow": ["read_url(*)"],
+                            "deny": ["command(*)", "write_file(*)", "execute_url(*)", "mcp(*)", "read_file(/Users)", "read_file(/home)"]}}
 ENV_KEEP = ("PATH", "HOME", "USER", "LOGNAME", "TMPDIR", "LANG",
             "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy")
 
@@ -219,11 +224,14 @@ def main():
             print("\n".join(["_BRIEF.md", *copied]))
             return
         # subscription:不传 key,agy 用缓存的账号登录;api-key:只在本次会话切到 key
-        auth = ["--settings", '{"modelProvider":"gemini"}'] if a.auth == "api-key" else []
+        settings = {**SETTINGS, "modelProvider": "gemini"} if a.auth == "api-key" else SETTINGS
         env = {k: os.environ[k] for k in ENV_KEEP if k in os.environ}
         if a.auth == "api-key":
             env["GEMINI_API_KEY"] = os.environ["GEMINI_API_KEY"]
-        cmd = [str(AGY), *auth, "--sandbox",
+        if str(dest.resolve()).startswith(("/Users/", "/home/")):  # 副本也会被上面的 deny 挡住
+            die(2, "临时目录在家目录下,未发送;换一个 TMPDIR(如 /tmp)")
+        # --no-server:接上共享服务时,本次的设置管不到它
+        cmd = [str(AGY), "--settings", json.dumps(settings), "--no-server", "--sandbox",
                "--model", a.model, "--output-format", "json", "--print-timeout", "20m",
                "-p", RESUME.format(brief=brief, files="\n".join(str(dest.resolve() / f) for f in copied))
                if a.resume else (OPINION if a.mode == "opinion" else PROMPT).format(
